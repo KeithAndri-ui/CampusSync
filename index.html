@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusSync</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="mobile-frame">
+
+    <!-- ==================== AUTHENTICATION SCREEN ==================== -->
+    <div id="auth-screen" class="auth-container">
+      
+      <!-- LOGIN FORM -->
+      <div id="login-box" class="auth-box">
+        <div class="auth-header">
+          <h1 class="logo-text">CampusSync</h1>
+          <p class="tagline">Sync your college life in one place.</p>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <input type="text" id="login-username" placeholder="Username or Email" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="login-password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn-primary auth-btn">Log In</button>
+        </form>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <div class="auth-footer-text">
+          Don't have an account? <a href="#" id="show-signup">Sign up</a>
+        </div>
+      </div>
+
+      <!-- REGISTRATION FORM -->
+      <div id="signup-box" class="auth-box hidden">
+        <div class="auth-header">
+          <h1 class="logo-text">CampusSync</h1>
+          <p class="tagline">Sign up to see schedules and deadlines from your campus.</p>
+        </div>
+
+        <form id="signup-form">
+          <div class="form-group">
+            <input type="text" id="signup-fullname" placeholder="Full Name" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="signup-username" placeholder="Username" required>
+          </div>
+          <div class="form-group">
+            <input type="password" id="signup-password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn-primary auth-btn">Sign Up</button>
+        </form>
+
+        <div class="divider">
+          <span>OR</span>
+        </div>
+
+        <div class="auth-footer-text">
+          Have an account? <a href="#" id="show-login">Log in</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== MAIN APP SCREEN ==================== -->
+    <div id="app-screen" class="app-container hidden">
+      <!-- Header -->
+      <header>
+        <div>
+          <h1>CampusSync</h1>
+          <span class="user-greeting" id="user-display">Hi, Student</span>
+        </div>
+        <button class="logout-btn" id="logout-btn">Log Out</button>
+      </header>
+
+      <!-- Main Tab Content -->
+      <div class="content-area">
+        
+        <!-- DASHBOARD TAB -->
+        <div id="dashboard" class="screen active">
+          <h2 style="margin-bottom: 16px;">Welcome Back! 👋</h2>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number" id="pending-count">0</div>
+              <div class="stat-label">Pending Tasks</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="class-count">0</div>
+              <div class="stat-label">Classes Today</div>
+            </div>
+          </div>
+
+          <h3>Next Up Today</h3>
+          <div id="dashboard-schedule-preview" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- ASSIGNMENTS TAB -->
+        <div id="assignments" class="screen">
+          <h2 style="margin-bottom: 16px;">Assignments</h2>
+          
+          <div class="card">
+            <h3>Add New Assignment</h3>
+            <form id="add-assignment-form">
+              <div class="form-group">
+                <input type="text" id="assign-title" placeholder="Assignment Title" required>
+              </div>
+              <div class="form-group">
+                <input type="text" id="assign-course" placeholder="Course Name (e.g., CS101)" required>
+              </div>
+              <div class="form-group">
+                <input type="date" id="assign-date" required>
+              </div>
+              <button type="submit" class="btn-primary">+ Add Assignment</button>
+            </form>
+          </div>
+
+          <h3>Upcoming Deadlines</h3>
+          <div id="assignment-list" style="margin-top: 10px;"></div>
+        </div>
+
+        <!-- SCHEDULE TAB -->
+        <div id="schedule" class="screen">
+          <h2 style="margin-bottom: 16px;">Class Schedule</h2>
+          
+          <div class="card">
+            <h3>Add New Class</h3>
+            <form id="add-class-form">
+              <div class="form-group">
+                <input type="text" id="class-name" placeholder="Class Name" required>
+              </div>
+              <div class="form-group">
+                <input type="text" id="class-time" placeholder="Time (e.g., 10:00 AM - 11:30 AM)" required>
+              </div>
+              <div class="form-group">
+                <input type="text" id="class-room" placeholder="Room/Building" required>
+              </div>
+              <button type="submit" class="btn-primary">+ Add Class</button>
+            </form>
+          </div>
+
+          <h3>Schedule</h3>
+          <div id="schedule-list" style="margin-top: 10px;"></div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <nav>
+        <button class="nav-item active" onclick="switchTab(event, 'dashboard')">
+          <span class="nav-icon">📊</span>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" onclick="switchTab(event, 'assignments')">
+          <span class="nav-icon">📝</span>
+          <span>Tasks</span>
+        </button>
+        <button class="nav-item" onclick="switchTab(event, 'schedule')">
+          <span class="nav-icon">📅</span>
+          <span>Schedule</span>
+        </button>
+      </nav>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
